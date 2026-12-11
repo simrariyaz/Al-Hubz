@@ -1,0 +1,46 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #faf4e8;
+  color: #1a1210;
+  font-family: var(--font-body), system-ui, sans-serif;
+}
+
+@layer components {
+  .btn-gold {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-gold px-7 py-3 font-semibold text-coal shadow-gold transition duration-300 hover:-translate-y-0.5 hover:bg-gold-light active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:translate-y-0;
+  }
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-gold/70 px-7 py-3 font-semibold text-gold transition duration-300 hover:bg-gold hover:text-coal;
+  }
+  .btn-dark {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-coal px-6 py-2.5 font-semibold text-cream transition duration-300 hover:bg-coal-light disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .section-pad {
+    @apply mx-auto max-w-7xl px-5 py-20 sm:px-8;
+  }
+  .pattern-bg {
+    background-image: radial-gradient(rgba(201, 162, 75, 0.12) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+  .input-field {
+    @apply w-full rounded-xl border border-beige-dark bg-white px-4 py-3 text-coal outline-none transition focus:border-gold focus:ring-2 focus:ring-gold/30;
+  }
+}
+
+.skeleton {
+  background: linear-gradient(90deg, #eadfca 25%, #f4ead6 50%, #eadfca 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
